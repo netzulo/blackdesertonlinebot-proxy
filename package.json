@@ -1,22 +1,29 @@
 {
   "name": "axieproxy",
-  "version": "0.0.1",
-  "main": "./lib/index.js",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/proxy.js",
   "scripts": {
-    "start": "node ./bin/lcp.js",
-    "test": "echo \"No tests specified\" && exit 0",
-    "proxy": "node ./bin/lcp.js --proxyUrl https://graphql-gateway.axieinfinity.com --origin http://localhost",
-    "ronin": "node ./bin/lcp.js --proxyUrl http://localhost:8545 --origin http://localhost",
-    "garmoth": "node ./bin/lcp.js --proxyUrl https://garmoth.com --origin http://localhost --bootstrapCf"
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/bin/lcp.js",
+    "dev": "nodemon --watch src --ext ts --exec ts-node src/bin/lcp.ts",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write .",
+    "test": "jest --config jest.config.cjs",
+    "test:coverage": "jest --config jest.config.cjs --coverage",
+    "proxy": "node dist/bin/lcp.js --proxyUrl https://garmoth.com --origin http://localhost --bootstrapCf",
+    
+    "ci:local": "npm run ci && npm run lint && npm run test:coverage && npm run build",
+    "clean": "rm -rf dist coverage node_modules"
   },
   "bin": {
-    "lcp": "./bin/lcp.js"
+    "lcp": "dist/bin/lcp.js"
   },
   "author": "netzulo",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/notvian/academy/axieproxy.git"
+    "url": "git+https://github.com/netzulo/blackdesertonlinebot-proxy.git"
   },
   "keywords": [
     "cors",
@@ -26,11 +33,11 @@
     "express"
   ],
   "bugs": {
-    "url": "https://gitlab.com/notvian/academy/axieproxy/-/issues"
+    "url": "https://github.com/netzulo/blackdesertonlinebot-proxy/issues"
   },
-  "homepage": "https://gitlab.com/notvian/academy/axieproxy#readme",
+  "homepage": "https://github.com/netzulo/blackdesertonlinebot-proxy#readme",
   "dependencies": {
-    "chalk": "^2.3.2",
+    "winston": "^3.13.0",
     "command-line-args": "^5.0.2",
     "cors": "^2.8.4",
     "express": "^4.16.3",
@@ -38,6 +45,33 @@
     "puppeteer": "^22.7.0"
   },
   "devDependencies": {
-    "nodemon": "^2.0.15"
+    
+    "@types/command-line-args": "^5.0.3",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.5",
+    "@types/request": "^2.48.12",
+    "@types/supertest": "^2.0.16",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    
+    "jest": "^29.7.0",
+    "lint-staged": "^15.2.0",
+    "nodemon": "^2.0.15",
+    "prettier": "^3.2.5",
+    "supertest": "^6.3.4",
+    "ts-jest": "^29.1.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0"
+  },
+  "lint-staged": {
+    "*.{ts,js,json,md}": [
+      "prettier --write",
+      "eslint --cache --fix"
+    ]
   }
 }

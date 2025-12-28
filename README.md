@@ -1,56 +1,43 @@
-# Local CORS Proxy
+# Abstract
 
-Simple proxy to bypass CORS issues. This was built as a local dev only solution to enable prototyping against existing APIs without having to worry about CORS.
+Lightweight HTTP proxy focused on local development workflows where CORS restrictions block direct API access. It forwards requests to a target origin while normalizing CORS headers and rewriting HTML content to keep navigation inside the proxy.
 
-This module was built to solve the issue of getting this error:
+This project is intended for prototyping and testing. Do not deploy it as a public-facing service.
 
-```
-No 'Access-Control-Allow-Origin' header is present on the requested resource. Origin 'http://localhost:9432' is therefore not allowed access. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disable
-```
+## Features
 
-## Getting Started
+- Normalizes `Access-Control-Allow-*` headers for local clients.
+- Rewrites absolute and host-root URLs in HTML to remain inside the proxy path.
+- Optional Cloudflare bootstrap using a headless browser to establish clearance cookies (`--bootstrapCf`).
+- CLI for quick usage and Docker support for isolation.
 
-```
-npm install -g local-cors-proxy
+## Quick Start
+
+```bash
+npm ci
 npm run proxy
+# or
+node bin/lcp.js --proxyUrl https://example.com --origin http://localhost
 ```
 
-**Simple Example**
+Example proxied URL mapping:
 
-API endpoint that we want to request that has CORS issues:
+- Original: https://example.com/graphql
+- Via proxy: http://localhost:9432/proxy/graphql
 
-```
-https://axieinfinity.com/graphql
-```
+## CLI Options
 
-Start Proxy:
+- **--proxyUrl**: Target origin to proxy (required).
+- **--proxyPartial**: URL path prefix to mount, default `proxy`.
+- **--port**: Local port, default `9432`.
+- **--credentials**: Enable credentialed CORS, default `false`.
+- **--origin**: Allowed origin for CORS, default `*`.
+- **--bootstrapCf**: Attempt to establish Cloudflare clearance via headless browser, default `false`.
 
-```
-lcp --proxyUrl https://axieinfinity.com
-```
+## Development
 
-Then in your client code, new API endpoint:
+- Lint: `npm run lint`
+- Format: `npm run format`
+- Test: `npm test` (coverage threshold ≥80%)
 
-```
-http://localhost:8010/proxy/graphql
-```
-
-End result will be a request to `https://axieinfinity.com/graphql` without the CORS issues!
-
-Alternatively you can install the package locally and add a script to your project:
-
-```json
- "scripts": {
-   "proxy": "lcp --proxyUrl https://axieinfinity.com"
- }
-```
-
-## Options
-
-| Option         | Example                  | Default |
-| -------------- | ------------------------ | ------: |
-| --proxyUrl     | https://axieinfinity.com |         |
-| --proxyPartial | foo                      |   proxy |
-| --port         | 9432                     |    9432 |
-| --credentials  | (no value needed)        |   false |
-| --origin       | http://localhost:4200    |       * |
+See copilot guidelines in [copilot-instructions.md](copilot-instructions.md).
