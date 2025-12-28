@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  academy-axieproxy:
+    container_name: academy-axieproxy
+    restart: always
+    build: ./
+    ports:
+      - "9432:9432"
+
+networks:
+  default:
+    external:
+      name: academy-network

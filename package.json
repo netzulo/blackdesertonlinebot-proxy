@@ -1,0 +1,43 @@
+{
+  "name": "axieproxy",
+  "version": "0.0.1",
+  "main": "./lib/index.js",
+  "scripts": {
+    "start": "node ./bin/lcp.js",
+    "test": "echo \"No tests specified\" && exit 0",
+    "proxy": "node ./bin/lcp.js --proxyUrl https://graphql-gateway.axieinfinity.com --origin http://localhost",
+    "ronin": "node ./bin/lcp.js --proxyUrl http://localhost:8545 --origin http://localhost",
+    "garmoth": "node ./bin/lcp.js --proxyUrl https://garmoth.com --origin http://localhost --bootstrapCf"
+  },
+  "bin": {
+    "lcp": "./bin/lcp.js"
+  },
+  "author": "netzulo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/notvian/academy/axieproxy.git"
+  },
+  "keywords": [
+    "cors",
+    "proxy",
+    "simple",
+    "node",
+    "express"
+  ],
+  "bugs": {
+    "url": "https://gitlab.com/notvian/academy/axieproxy/-/issues"
+  },
+  "homepage": "https://gitlab.com/notvian/academy/axieproxy#readme",
+  "dependencies": {
+    "chalk": "^2.3.2",
+    "command-line-args": "^5.0.2",
+    "cors": "^2.8.4",
+    "express": "^4.16.3",
+    "request": "^2.85.0",
+    "puppeteer": "^22.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.15"
+  }
+}
